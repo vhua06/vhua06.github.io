@@ -457,6 +457,11 @@
     margin: 0;
 }
 
+/* 圖示（Font Awesome）不要斜體：抵消 .htmlEditor i { font-style: italic } */
+.htmlEditor .paer i.fa {
+    font-style: normal;
+}
+
 /* 整張圖卡 */
 .paer-board {
     overflow: hidden;
