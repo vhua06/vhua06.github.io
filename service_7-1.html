@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景丰科技 SIMULATION | 碳盤查及淨零管理 | 上位計畫 | 運輸業碳管理 | 政策規劃 | 輔導及訓練</title>
+	<meta name="keywords" content="碳盤查及淨零管理 | 上位計畫 | 運輸業碳管理 | 政策規劃 | 輔導及訓練"/>    
+   <!-- 網頁描述 -->
+	<meta name="description" content="碳盤查及淨零管理 | 上位計畫 | 運輸業碳管理 | 政策規劃 | 輔導及訓練"/>
+	<meta name="Author" content="景丰科技股份有限公司, Jih-Li Hua"/>
+	<meta name="copyright" content="Copyright © 2012 SIMLATION CO., LTD. All Rights Reserved">
+	<link rel="stylesheet" href="./css/show_more_list.css" />
+	<link rel="stylesheet" href="./css/flip-card.css" />
+	<link rel="stylesheet" href="./css/imgs_hide_show.css">
+  <link rel="stylesheet" href="./css/default.css" />
+  <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">   
+  <link rel="stylesheet" href="./css/jquery-ui.min.css" />  
+  <link rel="stylesheet" href="./css/award.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    .three-slider-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        margin: 30px auto;
+        padding: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        background: #fff;
+    }
+    .three-slider-container {
+        width: 100%;
+        height: 600px;
+        position: relative;
+    }
+    .slider-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        padding: 0 25px;
+        z-index: 10;
+        pointer-events: none;
+    }
+    .slider-nav button {
+        pointer-events: auto;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: rgb(74, 147, 241);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-size: 24px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .slider-nav button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    .slider-dots {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+        z-index: 10;
+        padding: 10px 20px;
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(5px);
+        border-radius: 30px;
+    }
+    .dot {
+        width: 12px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dot.active {
+        background: #fff;
+        width: 35px;
+        border-radius: 6px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+    @media (max-width: 1024px) {
+        .three-slider-container { height: 500px; }
+    }
+    @media (max-width: 768px) {
+        .three-slider-container { height: 400px; }
+        .slider-nav button { width: 45px; height: 45px; font-size: 18px; }
+        .three-slider-wrapper { margin: 20px auto; }
+    }
+    @media (max-width: 480px) {
+        .three-slider-container { height: 300px; }
+        .slider-nav { padding: 0 15px; }
+        .slider-dots { bottom: 20px; gap: 10px; padding: 6px 15px; }
+        .dot { width: 8px; height: 8px; }
+        .dot.active { width: 25px; }
+    }
+  </style>
+	<script type="text/javascript" src="./jsq/jquery-3.6.0.min.js"></script>
+	<script type="text/javascript" src="./jsq/swfobject.js"></script>
+  <script type="text/javascript" src="./jsq/show-more.js"></script>	
+	<script type="text/javascript" src="./jsq/show-more.js"></script>
+	<script type="text/javascript" src="./jsq/show-more-2.js"></script>
+	<script type="text/javascript" src="./jsq/show-more-3.js"></script>
+<!-- Google Analytics Script碼(start) 要放在</head>之前 -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async  src="https://www.googletagmanager.com/gtag/js?id=G-FLZZF2NJC6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-FLZZF2NJC6");
+    </script>    
+    <!-- Google Analytics Script碼(End) --> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>           
+ </head>
+<body id="about">
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <img  loading="lazy" decoding="async" src="./images/sieenvi_logo.png" alt="景丰科技股份有限公司logo" />
+                    <div class="logo-text">
+                        <h1>景丰科技股份有限公司</h1>
+                        <h2>ENVIRONMENTAL SIMULATION CO. LTD. </h2>
+                    </div>
+                </a>
+                <div class="topArea">
+                  <a href="index.html" target="_parent">回首頁</a>
+                  <span class="separator">|</span>
+                  <a href="https://www.simenvi.com.tw/images/date_img/myimage.gif" target="_blank" title="空氣品質預報 (另開新視窗)">空氣品質預報</a>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input tabindex="1" type="search" name="search" id="search_e" class="search form-control" placeholder="請輸入或選擇關鍵字." />
+                    <button id="search-bar" class="search-button search-button-v2" accesskey="s"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- <div class="font-size-controls">
+                    <button id="font-decrease" class="font-btn" title="縮小字體">A-</button>
+                    <button id="font-increase" class="font-btn" title="放大字體">A+</button>
+                </div>  -->
+                <nav class="main-nav">
+                    <ul class="nav-links" id="nav-links">
+                        <li class="has-submenu">
+                            <a href="#">關於景丰</a>
+                            <ul class="submenu">
+                        <li><a href="about.html">公司簡介</a></li>
+                        <li><a href="award.html">榮譽認證</a></li>
+                        <li><a href="human.html">人力資源</a></li>
+                        <li><a href="organiz.html">組織結構</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">服務項目與實績</a>
+                            <ul class="submenu">
+                                <li><a href="service_1.html">環境影響評估及環境監測</a></li>
+                                <li><a href="service_2.html">空氣品質及河川水質之模擬</a></li>
+                                <li><a href="service_3.html">空氣污染物排放量調查</a></li>
+                                <li><a href="service_4.html">健康風險評估</a></li>
+                                <li><a href="service_5.html">環境管理與資訊系統</a></li>
+                                <li><a href="service_6.html">生態檢核</a></li>
+                                <li><a href="service_7.html">碳盤查及淨零管理</a></li>
+                                <li><a href="service_8.html">氣候變遷風險評估</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">空污事件模擬</a>
+                            <ul class="submenu">
+				                <li><a href="air_his.html">重大空污事件模擬</a></li>
+				                <li><a href="http://210.68.245.182:8871" target="_blank">區域性空氣污染擴散快速模擬系統</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="links.html">人才招募</a>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="contact.html">聯絡我們</a>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">文件下載</a>
+                            <ul class="submenu">
+                                <li><a href="download_simenvi.html">公司介紹</a></li>
+                                <li><a href="download_paper.html">研究發表</a></li>
+                                <li><a href="download_model.html">技術文件</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="BannerShow_upon2" class="BannerShow_upon"></div>
+    <main class="main-content">
+        <section class="content-container">
+          <div><h3 class="titleBar_img">上 位 計 畫</h3></div>
+          <blockquote><span class="t_24pt t_B2"><img  loading="lazy" decoding="async" src="images\titleBar_green_circle2.png" width="20" height="20" />&nbsp;運輸業碳管理</span></blockquote>
+            <div><blockquote><img  loading="lazy" decoding="async" src="images\7_1\icon01.png" width="16" height="16" />&nbsp;<span class="t_24pt t_B">政策規劃</span></blockquote></div>
+            <div class="copyBasic t_14pt">
+              <blockquote style="text-indent: 32px;">依循國際運輸業碳管理發展趨勢，本公司近年協助環境部氣候變遷署，協助執行運輸業碳管理策略規劃，以強化國內低碳運具導入，並培養業者自主碳管理能力，執行內容包含評估車輛溫室氣體效能標準策略推動、以生命週期觀點解析低碳車輛對溫室氣體減碳效益、協助規劃運輸業溫室氣體盤查制度及撰擬《運輸業溫室氣體盤查指引》，並提供業者溫室氣體及碳足跡盤查輔導服務等。除公路運輸外，本公司亦協助交通部航港局，研議在海運減碳趨勢下，並透過與國內航商、燃料供應商及技術研發業者多次討論，建立海運低碳化整體藍圖及具體的溫室氣體減碳措施，深化運輸部門減碳。</blockquote>
+              <br />
+              <!-- Three.js Slider 1 -->
+              <div class="three-slider-wrapper">
+                  <div class="three-slider-container" id="slider1"></div>
+                  <div class="slider-nav">
+                      <button id="prevBtn1">＜</button>
+                      <button id="nextBtn1">＞</button>
+                  </div>
+                  <div class="slider-dots" id="dots1"></div>
+              </div>
+            </div><BR>
+            <div><blockquote><img  loading="lazy" decoding="async" src="images\7_1\icon01.png" width="16" height="16" />&nbsp;<span class="t_24pt t_B">輔導及訓練</span></blockquote></div>
+            <div class="copyBasic t_14pt">
+              <blockquote style="text-indent: 32px;">本公司配合交通部公路局推動貨運三業（包含汽車貨運、汽車路線貨運及汽車貨櫃貨運）、公路汽車客運業與遊覽車客運業之綠色轉型，協助進行碳足跡、碳標籤等綠色運輸推動之前期規劃與訓練工作。</blockquote>
+              <blockquote style="text-indent: 32px;">長期舉辦多場業者座談會之實績，聚焦於知識傳遞以及政府與民間之間的雙向溝通，並由專業師資協助業者深入理解淨零排放政策、碳盤查相關概念與實務做法，強化其在實務層面的應用能力。同時，亦彙整座談會中的交流成果與意見回饋，研提具實務基礎與可行性的政策建議，作為政府部門規劃下一階段碳減量措施之參考依據。</blockquote>          
+              <!-- Three.js Slider 2 -->
+              <div class="three-slider-wrapper">
+                  <div class="three-slider-container" id="slider2"></div>
+                  <div class="slider-nav">
+                      <button id="prevBtn2">＜</button>
+                      <button id="nextBtn2">＞</button>
+                  </div>
+                  <div class="slider-dots" id="dots2"></div>
+              </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+               <p><span class="lnr lnr-map-marker"></span> <span class="label">地址：</span>10663 台北市大安區復興南路二段286號4樓</p>
+                <p><span class="lnr lnr-phone-handset"></span> <span class="label">電話：</span>(02)2377-8011  │ <span class="lnr lnr-printer"></span> <span class="label">傳真：</span> (02)2739-3446</p>
+            </div>
+            <div class="footer-links">
+                <h3>相關連結</h3>
+                <ul>
+                    <li><a href="download_simenvi.html"><span class="lnr lnr-file-add"></span> 公司介紹</a></li>
+                    <li><a href="download_paper.html"><span class="lnr lnr-graduation-hat"></span> 研究發表</a></li>
+                    <li><a href="links.html"><span class="lnr lnr-users"></span> 人才招募</a></li>
+                    <li><a href="contact.html"><span class="lnr lnr-envelope"></span> 聯絡我們</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>© 2012 景丰科技股份有限公司 ENVIRONMENTAL SIMULATION CO. LTD. </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Go To Top Button -->
+    <a tabindex="2" href="javascript:;" id="goToTop" class="go-to-top" title="回到最頂層" role="button"><img  loading="lazy" decoding="async" src="./images/icons8-up5.svg" alt="TOP" title="回到最頂層"></a>   
+    
+    <script type="text/javascript" src="./jsq/submenu.js"></script>
+    <script type="text/javascript" src="./jsq/gototop.js"></script>    
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>  
+    <script type="text/javascript" src="./jsq/at_cage.js"></script>
+    <script type="text/javascript" src="./jsq/jquery.dlmenu.js"></script>
+    <script type="text/javascript" src="./jsq/action.js?t=20250125"></script>
+    <script type="text/javascript" src="./jsq/jquery.dlmenu.js"></script>     
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+	  <!-- <script type="text/javascript" src="jsq/easyzoom.js"></script>  -->
+    <!-- Three.js & GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="./jsq/three-slider.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Slider 1
+        const slider1 = new ExplosionSlider('slider1', [
+          './images/7_1/01.png',
+          './images/7_1/02.png',
+          './images/7_1/03.png',
+          './images/7_1/04.png',
+          './images/7_1/05.png'
+        ], { dotsContainerId: 'dots1', interval: 6000 });
+        document.getElementById('prevBtn1').addEventListener('click', () => slider1.prev());
+        document.getElementById('nextBtn1').addEventListener('click', () => slider1.next());
+
+        // Slider 2
+        const slider2 = new ExplosionSlider('slider2', [
+          './images/7_1/06.png',
+          './images/7_1/061.png',
+          './images/7_1/07.png'
+        ], { dotsContainerId: 'dots2', interval: 7000 });
+        document.getElementById('prevBtn2').addEventListener('click', () => slider2.prev());
+        document.getElementById('nextBtn2').addEventListener('click', () => slider2.next());
+      });
+    </script>
+    <script type="text/javascript" src="./jsq/ismobileimg.js"></script>	    
+    <!-- <script type="text/javascript" src="./jsq/font-size-control.js"></script>  -->
+    <!-- <script> 
+        $(function() {
+            // 啟用 Dialog 小部件
+            $("#dialog-image").dialog({
+                autoOpen: false, // 預設不開啟
+                modal: true,    // 設置為模態，強制用戶互動
+                width: 850,     // 設置 Dialog 寬度
+                height: 600,    // 設置 Dialog 高度
+                open: function() {
+                    // 讓 Dialog 內容可以滾動，以便查看長圖
+                    $(this).parent().css({
+                        'overflow': 'auto'
+                    });
+                }
+            });
+            // 點擊按鈕或連結時開啟 Dialog
+            $("#view-cert-dialog").on("click", function(event) {
+                event.preventDefault(); // 阻止連結跳轉
+                $("#dialog-image").dialog("open");
+            });
+        });
+    </script>   -->
+    <!-- <script type="text/javascript">
+      $(document).ready(function() {
+        $('.mymultiplediv').mouseover(function() {
+          myvar = this.id;
+          $("div.mydiv").hide();
+          $("div.mydiv2").hide();
+          $('#div'+myvar).show();
+        });
+        /* $('.mymultiplediv2').mouseover(function() {
+          myvar2 = this.id;
+            
+          $('#div'+myvar2).css("position","absolute");
+          $('#div'+myvar2).css("left","550px");
+          $('#div'+myvar2).css("z-index","999");
+          $('#div'+myvar2).show();
+        }); */
+      });
+    </script> -->
+</body>
+</html>

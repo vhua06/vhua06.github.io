@@ -1,0 +1,212 @@
+.slide-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+    background: #f5f5f5;
+    box-shadow: 0 30px 50px #dbdbdb;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slide .item {
+    width: 150px; /* Reduced to 75% of 200px */
+    height: 225px; /* Reduced to 75% of 300px */
+    position: absolute;
+    bottom: 50px; 
+    transform: translate(0, 0); 
+    border-radius: 20px;
+    box-shadow: 0 30px 50px #505050;
+    background-position: 50% 50%;
+    background-size: cover;
+    display: inline-block;
+    transition: 0.5s;
+}
+
+.slide .item:nth-child(1),
+.slide .item:nth-child(2) {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    transform: translate(0, 0);
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: none;
+}
+
+.slide .item:nth-child(3) {
+    left: calc(100% - 530px);
+}
+.slide .item:nth-child(4) {
+    left: calc(100% - 360px);
+}
+.slide .item:nth-child(5) {
+    left: calc(100% - 190px);
+}
+.slide .item:nth-child(n+6) {
+    left: calc(100% - 20px);
+    opacity: 0;
+}
+
+.item .content {
+    position: absolute;
+    top: 50%;
+    left: 15%; /* 增加左側邊距，避免太靠近邊緣 */
+    width: 800px;
+    text-align: left;
+    color: #ffffff;
+    transform: translate(0, -50%);
+    display: none;
+    font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.slide .item:nth-child(2) .content {
+    display: block;
+}
+
+.content .name {
+    font-size: 48px; /* Slightly larger */
+    text-transform: uppercase;
+    font-weight: 800; /* Bolder */
+    color: #ffffff;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: showcontent 1s ease-in-out 1 forwards;
+}
+
+.content .des {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #f0f0f0; /* Very light gray for slight hierarchy but still bright */
+    opacity: 0;
+    animation: showcontent 1s ease-in-out 0.3s 1 forwards;
+}
+
+.content button {
+    padding: 10px 20px;
+    border: none;
+    opacity: 0;
+    animation: showcontent 1s ease-in-out 0.6s 1 forwards;
+    background-color: #fff;
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+@keyframes showcontent {
+    from {
+        opacity: 0;
+        transform: translate(0, 100px);
+        filter: blur(33px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+        filter: blur(0);
+    }
+}
+
+.buttons {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.buttons button {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    color: rgb(4, 107, 242);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.buttons button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: rgb(4, 107, 242);
+    transform: scale(1.1);
+}
+
+.buttons #prev, .buttons #next {
+    left: auto;
+    right: auto;
+    top: auto;
+    transform: none;
+}
+
+/* Restore specific overlay for expanded cards to help text readability 
+   while keeping the small cards darker as requested before.
+*/
+.slide .item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4); 
+    opacity: 1;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+/* For expanded cards, use a gradient instead of flat black, 
+   so the image is bright on the right but dark enough for text on the left.
+*/
+.slide .item:nth-child(1)::after,
+.slide .item:nth-child(2)::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 60%);
+    opacity: 1; /* Restore readability overlay */
+}
+
+@media (max-width: 768px) {
+    .slide-container {
+        height: 400px; /* Smaller height for mobile */
+    }
+    .slide .item {
+        width: 140px;
+        height: 200px;
+        bottom: 30px;
+    }
+    .content .name {
+        font-size: 18px;
+    }
+    .content .des {
+        font-size: 10.5px;
+    }
+    .item .content {
+        left: 40px; /* 手機版也增加邊距 */
+        width: 80%;
+        transform: translate(0, calc(-50% - 50px));
+    }
+    .slide .item:nth-child(3) {
+        left: calc(100% - 470px);
+    }
+    .slide .item:nth-child(4) {
+        left: calc(100% - 320px);
+    }
+    .slide .item:nth-child(5) {
+        left: calc(100% - 170px);
+    }
+}

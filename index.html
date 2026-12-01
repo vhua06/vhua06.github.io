@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>景丰科技 SIMULATION</title>
+	<meta name="keywords" content="景丰科技股份有限公司, 工程"/>     
+	<meta http-equiv="Cache-control" content="max-age=604800, private"> 
+    <!-- 網頁描述 -->
+	<meta name="description" content="景丰科技股份有限公司成立於民國92 年，為行政院公共工程委員會核可之「工程技術顧問公司」，由一群資深的環境專業人員共同組成，主要的專業領域包括環境影響評估及環境監測、環境規劃管理、環境品質模擬、生態調查評估、許可申請等。藉由專業與誠信的服務， 凡承辦過的工作都能圓滿達成， 在業主與同業之間均獲得高度的評價。"/>
+	<meta name="Author" content="景丰科技股份有限公司, Jih-Li Hua"/>
+	<meta name="copyright" content="Copyright © 2012 ENVIRONMENTAL SIMULATION CO., LTD. All Rights Reserved">
+    <!-- iCon圖示 -->
+	<link rel="shortcut icon" href="favicon.ico" /> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <link rel="stylesheet" href="./css/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">   
+    <link rel="stylesheet" href="./css/jquery-ui.min.css" />  
+    <!-- <link rel="stylesheet" href="./css/bootstrap.min.css">   -->
+	<link rel="stylesheet" href="./css/news.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/easyzoom.css" />
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"> -->
+    <!-- <link rel="stylesheet" href="./css/swiper.css" /> -->
+    <link rel="stylesheet" href="./css/carousel-3d.css" />
+    <link rel="stylesheet" href="./css/blob-anim.css" />
+    <link rel="stylesheet" href="./css/default.css" />
+    <link rel="stylesheet" href="./css/travel-slider.css" />
+    <style>
+        /* Hide Scrollbar */
+        html, body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        html::-webkit-scrollbar, body::-webkit-scrollbar {
+            display: none;
+        }
+        /* Landscape Background Styles */
+        .landscape-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ffffff 0%, #e1f5fe 40%, #b3e5fc 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: -999;
+            pointer-events: none;
+        }
+        .landscape-svg {
+            width: 100%;
+            height: auto;
+            min-height: 50vh;
+            max-height: 90vh;
+            display: block;
+        }
+
+        body { background-color: transparent !important; }
+
+	            /* 全域樣式與變數 */        :root {
+            --primary-color: #2a698a;   /* 深藍 */
+            --secondary-color: #5bb29c; /* 綠色 */
+            --accent-color: #f7b731;    /* 黃色 */
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --light-bg-color: #fff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body > .main-content {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            /* background-color: rgba(255,255,255,0.3); */
+        } 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h3 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        section {
+            padding: 40px 0;
+        }       
+
+        .logo {
+            /* font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color); */
+            text-decoration: none;
+        }
+
+        /* 主視覺區塊 */
+        .hero-section {
+            width: 100vw;
+            height: 100vh;
+            margin-left: calc(-50vw + 50%);
+            margin-top: 0;
+            background-color: #aaa;
+            /* background: url('https://via.placeholder.com/1920x1080.png?text=Environment+Solutions') no-repeat center center/cover; */
+            /* background: url('https://www.simenvi.com.tw/images/bg_sky_index_01.gif') no-repeat center center/cover; 
+            background: url('./images/sky_cloud.gif') no-repeat center center/cover; */
+            
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero-section video
+        {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            margin-top: 0;
+            padding-top: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background-color: rgb(87, 85, 85); */
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #e5a42d;
+            transform: scale(1.05);
+        }
+        /* start home */
+        #home  {
+                position: relative;
+                padding-top: 160px;
+                padding-bottom: 100px;
+                min-height: 650px;
+                overflow: hidden;
+                /*  background: url('./images/photo-101.jpg') no-repeat center center/cover;
+                background: #555555;  */
+                background-color: #95959500;
+                background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjOWU5ZTllIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9IiM4ODgiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=);
+                -webkit-transition: left 500ms;
+                transition: left 500ms;
+        }
+        
+        #home video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            transition: opacity 1s ease-out;
+        }
+        #home video.fade-out {
+            opacity: 0;
+        }
+        #home h1
+            {
+                font-weight: 300;
+                font-size: 68px;
+                font-weight: bold;
+                padding-bottom: 0;
+            }
+        #home h1 span
+            {
+                color: #28a7e9;
+                font-weight: bold;
+            }
+        #home .btn
+            {
+                background: transparent;
+                border-radius: 2px;
+                color: white;
+                border: 1px solid white;
+                font-size: 20px;
+                font-weight: bold;
+                margin-top: 55px;
+                width: 180px;
+                height: 60px;
+                padding-top: 18px;
+                -webkit-transition: all 0.4s ease-in-out;
+                        transition: all 0.4s ease-in-out;
+            }
+        #home .btn:hover
+            {
+                background: #58b9ec;
+                color: white;
+                border-color: transparent;
+            }
+        .element {
+            height: 60px;
+            font-size: 20px;
+            color: white;
+            text-shadow: -1px 0 #000, 0 1px #000, 1px 0 #000, 0 -1px #000;
+            font-weight: bold;
+            margin-bottom: 50px;
+        }
+        .fadeIn {
+            color: white;
+            width: 66%;
+            line-height: 1.1; /* 縮小行間距，數值越小越擠 */
+            display: block;   /* 確保它是區塊元素 */
+            margin: 20px 0;
+        }
+        /* end home */
+        /* 服務項目區塊 */
+       /*  .services-section {
+            background-color: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }  */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            perspective: 1000px;
+        }
+
+        .service-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            overflow: hidden;
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none !important;
+            z-index: 1;
+        }
+
+        .service-item .content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            color: #333;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            z-index: 2;
+        }
+
+        .service-item .content i {
+            font-size: 2.5rem;
+            color: var(--clr);
+            transition: all 0.5s;
+        }
+
+        .service-item .content .heading {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin: 0;
+            text-align: left;
+            color: #1a1a1a;
+        }
+        
+        .service-item .content .heading::after {
+            display: none;
+        }
+
+        .service-item .content .para {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin: 0;
+            color: #444;
+        }
+
+        .service-item .content .btn {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            background: var(--clr);
+            border-radius: 5px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .service-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--clr);
+            z-index: -1;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            opacity: 0.5; /* 使懸停時的背景顏色更透明 */
+        }
+
+        .service-item:hover::before {
+            width: 100%;
+            opacity: 0.5; /* 懸停時稍微加深但仍保持透明感 */
+        }
+
+        .service-item:hover {
+            box-shadow: none;
+            transform: translateY(-5px);
+        }
+
+        .service-item:hover .content {
+            color: #fff;
+        }
+
+        .service-item:hover .content .heading {
+            color: #fff;
+        }
+
+        .service-item:hover .content i {
+            color: #fff;
+        }
+
+        .service-item:hover .content .para {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .service-item:hover .content .btn {
+            color: var(--clr);
+            background: #fff;
+        }
+
+        .service-item .content .btn:hover {
+            outline: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+        }
+
+        .service-item:hover .para {
+            color: #fff;
+        }
+
+        .service-item:hover .content {
+            color: #fff;
+        }
+
+        .service-item:hover .content .heading {
+            color: #fff;
+        }
+
+        .service-item:hover .content i {
+            color: #fff;
+        }
+
+        .service-item:hover .content .btn {
+            color: #fff;
+            background: #333;
+        }
+
+        .service-item .content .btn:hover {
+            outline: 2px solid #e8e8e8;
+            background: c;
+            color: white;
+        }
+
+        /* --- RWD 響應式設計 --- */
+        @media (max-width: 992px) {
+            .hero-section {
+                height: 80vh;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .fadeIn {
+                color: white;
+                width: 90%;
+                line-height: 1.1; /* 縮小行間距，數值越小越擠 */
+                display: block;   /* 確保它是區塊元素 */
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Tablet 橫屏 */
+        @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+            .hero-section {
+                align-items: flex-end;
+                padding-top: 140px;
+            }
+            .hero-content {
+                margin-bottom: 20px;
+            }
+            .fadeIn {
+                color: white;
+                width: 94%;
+                line-height: 1.1; /* 縮小行間距，數值越小越擠 */
+                display: block;   /* 確保它是區塊元素 */
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 70vh;
+                margin-top: 80px;
+            }
+            h3 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 30px 0;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content {
+                padding: 20px 15px;
+            }
+            .topArea {
+                display: block;
+            }
+            .fadeIn {
+                color: white;
+                width: 94%;
+                line-height: 1.1; /* 縮小行間距，數值越小越擠 */
+                display: block;   /* 確保它是區塊元素 */
+                margin-bottom: 10px;
+            }
+        }
+                
+        @media (max-width: 480px) {
+            .hero-section {
+                height: 60vh;
+                margin-top: 70px;
+                background-size: cover;
+                background-position: center center;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 0.9rem;
+            }
+            .cta-button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+            
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .footer .label {
+                display: none;
+            }
+            .fadeIn {
+                color: white;
+                width: 88%;
+                line-height: 1.1; /* 縮小行間距，數值越小越擠 */
+                display: block;   /* 確保它是區塊元素 */
+                margin-bottom: 10px;
+            }
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* --- Accordion Styles for News --- */
+        #simenvinews {
+            padding: 60px 0;
+            /* background: rgba(255, 255, 255, 0.1); */
+        }
+        
+        .accordion-container {
+            display: flex;
+            width: 100%;
+            max-width: 1600px; 
+            height: 500px;
+            gap: 0;
+            margin-top: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 20px;
+            
+            /* PERFORMANCE: Isolate layout */
+            contain: layout paint; 
+        }
+
+        .accordion-container .card {
+            position: relative;
+            flex: 1; 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* PERFORMANCE: GPU acceleration */
+            transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: flex;
+            transform: translateZ(0); 
+            
+            cursor: pointer;
+            overflow: hidden;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0;
+            min-width: 0; /* Allow flex item to shrink below content size */
+            height: 100%;
+        }
+
+        .accordion-container .card:last-child {
+            border-right: none;
+        }
+
+        /* Hover Effect */
+        .accordion-container .card:hover {
+            flex: 4;
+        }
+
+        /* Default Open State */
+        .accordion-container .card.default-active {
+            flex: 2.5; 
+        }
+        
+        .accordion-container:hover .card.default-active {
+            flex: 1; 
+        }
+        .accordion-container:hover .card.default-active:hover {
+            flex: 4; 
+        }
+
+        /* Overlay */
+        .accordion-container .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+            opacity: 0.7; 
+            transition: opacity 0.5s;
+        }
+
+        /* Brighten on Hover/Active */
+        .accordion-container .card:hover::before,
+        .accordion-container .card.default-active::before {
+            opacity: 0.4;
+        }
+
+        /* Content Styling - CRITICAL PERFORMANCE FIX */
+        .accordion-container .card .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%; 
+            min-width: 400px; 
+            padding: 30px 20px;
+            
+            /* Visual Adjustment: Dim by default */
+            color: rgba(255, 255, 255, 0.6); 
+            opacity: 0.8;
+            
+            transition: all 0.4s ease;
+            transform: translateZ(0);
+            pointer-events: none; /* Let clicks pass to the card */
+        }
+        
+        .accordion-container .card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: inherit; /* Follow parent opacity */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            font-weight: 700;
+            
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.4s ease;
+        }
+
+        .accordion-container .card p {
+            font-size: 1.4rem;  
+            color: inherit;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            
+            /* Performance: Use opacity+visibility instead of display:none */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s 0.1s, visibility 0.3s;
+        }
+
+        /* Highlight text on Hover/Active */
+        .accordion-container .card:hover .card-content,
+        .accordion-container .card.default-active .card-content {
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        .accordion-container .card:hover p,
+        .accordion-container .card.default-active p {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Reset first child when other is hovered */
+        .accordion-container:hover .card.default-active:not(:hover) .card-content {
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0.8;
+        }
+
+        .accordion-container:hover .card.default-active:not(:hover) p {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .accordion-container .card .read-more {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 8px 20px; /* Slightly more padding for touch targets */
+            border-radius: 4px;
+            display: inline-block;
+            width: auto; /* Ensure it doesn't stretch */
+            max-width: 100%;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            pointer-events: auto; /* Restore clickability blocked by parent */
+            cursor: pointer;
+        }
+
+        .accordion-container .card:hover .read-more,
+        .accordion-container .card.default-active .read-more {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .accordion-container:hover .card.default-active:not(:hover) .read-more {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) { 
+            .accordion-container {
+                flex-direction: column;
+                height: 600px; /* Adjust height for mobile */
+            }
+            
+            .accordion-container .card {
+                width: 100% !important;
+                flex: 1; /* Allow flexing */
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            /* Enable Vertical Accordion on Mobile (Tap to expand) */
+            .accordion-container .card:hover {
+                flex: 3; /* Expand vertically on tap */
+            }
+            
+            /* Reset Default First Child Expansion on Mobile if desired, 
+               or keep it consistent with desktop. Let's keep it to hint interaction. */
+            
+            .accordion-container .card .card-content {
+                 /* Reset the performance hack min-width for mobile screens */
+                 min-width: auto; 
+                 width: 100%;
+                 background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0)); /* Darker bg for readability */
+            }
+
+            /* Ensure text is hidden by default on mobile too, until tapped */
+            .accordion-container .card p,
+            .accordion-container .card .read-more {
+                display: block; 
+                opacity: 0;
+                visibility: hidden;
+            }
+            
+            .accordion-container .card:hover p,
+            .accordion-container .card:hover .read-more,
+            .accordion-container .card.default-active p,
+            .accordion-container .card.default-active .read-more {
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            /* Handle the case where another card is tapped */
+            .accordion-container:hover .card.default-active:not(:hover) {
+                flex: 1;
+            }
+            .accordion-container:hover .card.default-active:not(:hover) p,
+            .accordion-container:hover .card.default-active:not(:hover) .read-more {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+    <!-- Google Analytics Script碼(start) 要放在</head>之前 -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- <script async  src="https://www.googletagmanager.com/gtag/js?id=G-FLZZF2NJC6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-FLZZF2NJC6");
+    </script>     -->
+    <!-- Google Analytics Script碼(End) -->         
+ </head>
+<body>
+    <div class="landscape-container">
+        <svg class="landscape-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <g id="tree-round">
+                    <rect x="-2" y="0" width="4" height="25" fill="#546e7a" opacity="0.6"/> <circle cx="0" cy="-10" r="15" fill="#4dd0e1" /> </g>
+                <g id="tree-oval">
+                    <rect x="-2" y="0" width="4" height="30" fill="#455a64" opacity="0.6"/>
+                    <ellipse cx="0" cy="-15" rx="12" ry="20" fill="#00bcd4" />
+                </g>
+            </defs>
+            <path d="M0,350 C300,320 600,380 900,340 C1200,300 1440,360 1440,360 L1440,600 L0,600 Z" fill="#b3e5fc" opacity="0.8"/>
+            <use href="#tree-round" x="200" y="340" transform="scale(0.8)" />
+            <use href="#tree-oval" x="850" y="340" transform="scale(0.7)" />
+            <use href="#tree-round" x="1200" y="360" transform="scale(0.9)" />
+            <path d="M0,420 C400,380 800,450 1440,390 L1440,600 L0,600 Z" fill="#81d4fa" />
+            <use href="#tree-oval" x="100" y="420" transform="scale(1.0)" />
+            <use href="#tree-round" x="450" y="400" transform="scale(1.2)" />
+            <use href="#tree-round" x="1300" y="400" transform="scale(1.1)" />
+            <use href="#tree-oval" x="700" y="430" transform="scale(0.9)" />
+            <path d="M0,600 C300,480 600,520 900,480 C1200,440 1440,500 1440,600 L0,600 Z" fill="#4fc3f7" />
+            <g transform="translate(50, 600)">
+                <rect x="10" y="-60" width="8" height="60" fill="#455a64" opacity="0.5"/>
+                <circle cx="14" cy="-70" r="35" fill="#00bcd4" />
+                <circle cx="30" cy="-50" r="25" fill="#4dd0e1" />
+            </g>
+            <g transform="translate(250, 560) scale(1.5)">
+                <rect x="0" y="0" width="4" height="20" fill="#37474f" opacity="0.4"/>
+                <circle cx="2" cy="-10" r="15" fill="#00838f" />
+            </g>
+            <g transform="translate(1300, 600)">
+                <rect x="-10" y="-80" width="10" height="80" fill="#37474f" opacity="0.5"/>
+                <ellipse cx="-5" cy="-90" rx="40" ry="50" fill="#00838f" />
+                <circle cx="-35" cy="-60" r="30" fill="#4dd0e1" />
+            </g>
+             <g transform="translate(1100, 540) scale(1.2)">
+                <rect x="0" y="0" width="5" height="30" fill="#37474f" opacity="0.4"/>
+                <circle cx="2" cy="-20" r="20" fill="#00bcd4" />
+                 <circle cx="15" cy="-15" r="15" fill="#4fc3f7" />
+            </g>
+        </svg>
+    </div>
+    <div class="blobs">
+        <div class="blobs-items">
+            <div class="blob blue"></div>
+            <div class="blob blue"></div>
+            <div class="blob purple"></div>
+            <div class="blob purple"></div>
+            <div class="blob pink"></div>
+            <div class="blob white"></div>
+        </div>
+        <div class="blobs-glass"></div>
+    </div>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="." class="logo">
+                    <img src="./images/sieenvi_logo.png" alt="景丰科技股份有限公司logo" />
+                    <div class="logo-text">
+                        <h1>景丰科技股份有限公司</h1>
+                        <h2>ENVIRONMENTAL SIMULATION CO. LTD. </h2>
+                    </div>
+                </a>
+                <div class="topArea">
+                  &nbsp;
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input tabindex="1" type="search" name="search" id="search_e" class="search form-control" placeholder="請輸入或選擇關鍵字." />
+                    <button id="search-bar" class="search-button search-button-v2" accesskey="s"><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- <div class="font-size-controls">
+                    <button id="font-decrease" class="font-btn" title="縮小字體">A-</button>
+                    <button id="font-increase" class="font-btn" title="放大字體">A+</button>
+                </div> -->
+                <nav class="main-nav">
+                    <ul class="nav-links" id="nav-links">
+                        <li class="has-submenu">
+                            <a href="#">關於景丰</a>
+                            <ul class="submenu">
+                        <li><a href="about.html">公司簡介</a></li>
+                        <li><a href="award.html">榮譽認證</a></li>
+                        <li><a href="human.html">人力資源</a></li>
+                        <li><a href="organiz.html">組織結構</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">服務項目與實績</a>
+                            <ul class="submenu">
+                                <li><a href="service_1.html">環境影響評估及環境監測</a></li>
+                                <li><a href="service_2.html">空氣品質及河川水質之模擬</a></li>
+                                <li><a href="service_3.html">空氣污染物排放量調查</a></li>
+                                <li><a href="service_4.html">健康風險評估</a></li>
+                                <li><a href="service_5.html">環境管理與資訊系統</a></li>
+                                <li><a href="service_6.html">生態檢核</a></li>
+                                <li><a href="service_7.html">碳盤查及淨零管理</a></li>
+                                <li><a href="service_8.html">氣候變遷風險評估</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">空污事件模擬</a>
+                            <ul class="submenu">
+				                <li><a href="air_his.html">重大空污事件模擬</a></li>
+				                <li><a href="http://210.68.245.182:8871" target="_blank">區域性空氣污染擴散快速模擬系統</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="links.html">人才招募</a>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="contact.html">聯絡我們</a>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#">文件下載</a>
+                            <ul class="submenu">
+                                <li><a href="download_simenvi.html">公司介紹</a></li>
+                                <li><a href="download_paper.html">研究發表</a></li>
+                                <li><a href="download_model.html">技術文件</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <section id="home">
+        <img src="./images/photo-1470004914212-05527e49370b.png" class="bg-image" id="bg-img" alt="Background">
+        <div class="glass-overlay"></div>
+
+        <div class="slider-content">
+            <div class="main-title">
+                <h1 id="main-title" data-text="SimEnvi">SimEnvi</h1>
+                <h2 id="sub-title">Innovation</h2>
+            </div>
+        </div>
+        <div class="info-box">
+            <h3 id="info-title">我們致力以科學方法解決複雜的環境課題。</h3>
+            <p id="info-desc">作為專業的環境顧問夥伴，我們專精於環境影響評估與監測，運用先進技術進行空氣品質及河川水質模擬與污染物排放調查，精準掌握環境數據。除了傳統合規服務，我們更導入健康風險評估與生態檢核機制，並透過建置高效的環境管理資訊系統，協助客戶優化決策流程。面對全球氣候變遷挑戰，我們提供前瞻性的碳盤查、淨零管理及氣候變遷風險評估服務，協助企業在符合法規的同時，穩健邁向永續轉型之路。</p>
+            <a href="#services" class="cta-button btn">了解更多</a>
+        </div>
+
+        <div class="scroll-indicator"></div>
+
+        <div class="controls">
+            <div id="prev-btn"><i class="fas fa-arrow-left"></i></div>
+            <div id="next-btn"><i class="fas fa-arrow-right"></i></div>
+        </div>
+    </section>
+
+    <main class="main-content">
+
+        <section id="services" class="services-section">
+            <h3>服務項目與實績</h3>
+            <div class="container">
+                <div class="service-grid">
+                    <div class="service-item" style="--clr: #2a698a;">
+                        <div class="content">
+                            <i class="fa fa-leaf"></i>
+                            <h3 class="heading">環境影響評估及環境監測</h3>
+                            <p class="para">能源事業與工廠之環境影響評估、工業區及科學園區之環境影響評估、交通相關之環境影響評估、建築及土地開發相關之環境影響評估、環境品質監測．．．</p>
+                            <a href="service_1.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #5bb29c;">
+                        <div class="content">
+                            <i class="fa fa-wind"></i>
+                            <h3 class="heading">空氣品質及河川水質之模擬</h3>
+                            <p class="para">不論是評估直接排放的原生性污染物為主的高斯擴散模式或軌跡模式，或是以大氣中生成或轉化的衍生性污染物為主的三維網格模式，均有多年實際執行經驗。</p>
+                            <a href="service_2.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #6a4c93;">
+                        <div class="content">
+                            <i class="fa fa-cloud"></i>
+                            <h3 class="heading">空氣污染物排放量調查</h3>
+                            <p class="para">排放量調查推估工作為空氣污染管制與規劃的根本基礎，不僅是各項防制策略的重要依據，也是環境影響評估案件進行規劃與審查的核心資料來源。</p>
+                            <a href="service_3.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #c9184a;">
+                        <div class="content">
+                            <i class="fa fa-heartbeat"></i>
+                            <h3 class="heading">健康風險評估</h3>
+                            <p class="para">掌握健康風險評估相關訊息，對於健康風險評估相關法令規範、評估技術、調查分析技術以及追蹤管理作業皆十分熟悉。</p>
+                            <a href="service_4.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #d97706;">
+                        <div class="content">
+                            <i class="fa fa-file-invoice"></i>
+                            <h3 class="heading">環境管理與資訊系統</h3>
+                            <p class="para">協助客戶掌握環境資訊現況，並依據相關紀錄研擬資訊交換及整合規劃作業制度，提供相關硬體、軟體與服務的整體解決方案。</p>
+                            <a href="service_5.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #0891b2;">
+                        <div class="content">
+                            <i class="fa fa-dna"></i>
+                            <h3 class="heading">生態檢核</h3>
+                            <p class="para">減輕公共工程對生態環境造成負面影響，秉生態保育、公民參與及資訊公開之原則，落實生態保育之政策。</p>
+                            <a href="service_6.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #7c3aed;">
+                        <div class="content">
+                            <i class="fa fa-bus"></i>
+                            <h3 class="heading">碳盤查及淨零管理</h3>
+                            <p class="para">長期致力於環評溫室氣體排放計算、溫室氣體盤查、產品碳足跡量化以及工程碳管理等，具備充足相關執行經驗。</p>
+                            <a href="service_7.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="service-item" style="--clr: #059669;">
+                        <div class="content">
+                            <i class="fa fa-snowflake"></i>
+                            <h3 class="heading">氣候變遷風險評估</h3>
+                            <p class="para">政策與制度設計核心角色、跨部會與專業技術合作、專案與教育訓練經驗豐富、專業網絡與審查熟悉度．．．</p>
+                            <a href="service_8.html" target="_self" class="btn">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>                
+                <a id="subservices">&nbsp;</a> 
+            </div>
+        </section>
+        
+        <section> 
+            <!-- <h3>實績</h3> -->
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="track">
+                            <!-- ... cards ... -->
+                            <div class="carousel-card">
+                                <img class="responsive-img" src="./images/swiper/uswiper_1-env02.png" data-mobile="./images/swiper/tswiper_1-env02.png" loading="lazy" alt="環境影響評估&mdash;&nbsp;臺北市萬華區福星段二小段149號等1筆土地都市更新案">
+                                <div class="slide-content">
+                                    <a href="service_1.html#env02" target="_self" title="連結網頁">
+                                        <h2>環境影響評估</h2>
+                                        <p class="slide-description">&mdash;&nbsp;臺北市萬華區福星段二小段149號等1筆土地都市更新案</p>
+                                    </a>
+                                </div>
+                            </div>                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_2-5.png" data-mobile="./images/swiper/tswiper_2-5.png" loading="lazy" alt="空氣品質之模擬&mdash;&nbsp;桃園科技工業區第二期開發計畫環評">
+                        <div class="slide-content">
+                            <a href="service_2-5.html" target="_self" title="連結網頁">
+                                <h2>空氣品質之模擬</h2>
+                                <p class="slide-description">&mdash;&nbsp;桃園科技工業區第二期開發計畫環評</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_3-1.png" data-mobile="./images/swiper/tswiper_3-1.png" loading="lazy" alt="空氣污染物排放量調查&mdash;&nbsp;港區空氣污染物排放清冊">
+                        <div class="slide-content">
+                            <a href="service_3-1.html" target="_self" title="連結網頁">
+                                <h2>空氣污染物排放量調查</h2>
+                                <p class="slide-description">&mdash;&nbsp;港區空氣污染物排放清冊</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_4-3.png" data-mobile="./images/swiper/tswiper_4-3.png" loading="lazy" alt="健康風險評估&mdash;&nbsp;台南縣威致鋼鐵官田廠擴建環評">
+                        <div class="slide-content">
+                            <a href="service_4-3.html" target="_self" title="連結網頁">
+                                <h2>健康風險評估</h2>
+                                <p class="slide-description">&mdash;&nbsp;台南縣威致鋼鐵官田廠擴建環評</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_infotech.png" data-mobile="./images/swiper/tswiper_infotech.png" loading="lazy" alt="環境管理與資訊系統&mdash;&nbsp;臺南七股環境數據（另開新視窗）">
+                        <div class="slide-content">
+                            <a href="https://infotech.simenvi.com.tw/map" target="_blank" title="連結網頁">
+                                <h2>環境管理與資訊系統</h2>
+                                <p class="slide-description">&mdash;&nbsp;臺南七股環境數據</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_6-4.png" data-mobile="./images/swiper/tswiper_6-4.png" loading="lazy" alt="生態檢核&mdash;&nbsp;新竹左岸生態環境與棲地">
+                        <div class="slide-content">
+                            <a href="service_6-4.html" target="_self" title="連結網頁">
+                                <h2>生態檢核</h2>
+                                <p class="slide-description">&mdash;&nbsp;新竹左岸生態環境與棲地</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_7-1.png" data-mobile="./images/swiper/tswiper_7-1.png" loading="lazy" alt="碳盤查及淨零管理&mdash;&nbsp;運輸業碳管理">
+                        <div class="slide-content">
+                            <a href="service_7-1.html" target="_self" title="連結網頁">
+                                <h2>碳盤查及淨零管理</h2>
+                                <p class="slide-description">&mdash;&nbsp;運輸業碳管理</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_1-env01.png" data-mobile="./images/swiper/tswiper_1-env01.png" loading="lazy" alt="環境影響評估&mdash;&nbsp;工業區及科學園區之環境影響評估">
+                        <div class="slide-content">
+                            <a href="service_1.html#env01" target="_self" title="連結網頁">
+                                <h2>環境影響評估</h2>
+                                <p class="slide-description">&mdash;&nbsp;工業區及科學園區之環境影響評估</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_2-10.png" data-mobile="./images/swiper/tswiper_2-10.png" loading="lazy" alt="河川水質之模擬&mdash;&nbsp;北高雄產業園區">
+                        <div class="slide-content">
+                            <a href="service_2-10.html" target="_self" title="連結網頁">
+                                <h2>河川水質之模擬</h2>
+                                <p class="slide-description">&mdash;&nbsp;北高雄產業園區</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_3-2.png" data-mobile="./images/swiper/tswiper_3-2.png" loading="lazy" alt="空氣污染物排放量調查&mdash;&nbsp;全國性空氣污染物排放量">
+                        <div class="slide-content">
+                            <a href="service_3-2.html" target="_self" title="連結網頁">
+                                <h2>空氣污染物排放量調查</h2>
+                                <p class="slide-description">&mdash;&nbsp;全國性空氣污染物排放量</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_4-4.png" data-mobile="./images/swiper/tswiper_4-4.png" loading="lazy" alt="健康風險評估&mdash;&nbsp;南部科學工業園區">
+                        <div class="slide-content">
+                            <a href="service_4-4.html" target="_self" title="連結網頁">
+                                <h2>健康風險評估</h2>
+                                <p class="slide-description">&mdash;&nbsp;南部科學工業園區</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_simenvi-20200707.png" data-mobile="./images/swiper/tswiper_simenvi-20200707.png" loading="lazy" alt="環境管理與資訊系統&mdash;&nbsp;核災輻射物質大氣傳輸（另開新視窗）">
+                        <div class="slide-content">
+                            <a href="download/Simenvi_20200707.pdf" target="_blank" title="連結網頁">
+                                <h2>環境管理與資訊系統</h2>
+                                <p class="slide-description">&mdash;&nbsp;核災輻射物質大氣傳輸</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_7-2.png" data-mobile="./images/swiper/tswiper_7-2.png" loading="lazy" alt="碳盤查及淨零管理&mdash;&nbsp;三重環北幹線等工程碳盤查與減量">
+                        <div class="slide-content">
+                            <a href="service_7-2.html" target="_self" title="連結網頁">
+                                <h2>碳盤查及淨零管理</h2>
+                                <p class="slide-description">&mdash;&nbsp;三重環北幹線等工程碳盤查與減量</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <img class="responsive-img" src="./images/swiper/uswiper_8-principle.png" data-mobile="./images/swiper/tswiper_8-principle.png" loading="lazy" alt="氣候變遷風險評估&mdash;&nbsp;環境影響評估階段">
+                        <div class="slide-content">
+                            <a href="service_8.html#principle" target="_self" title="連結網頁">
+                                <h2 class="slide-title">氣候變遷風險評估</h2>
+                                <p class="slide-description">&mdash;&nbsp;環境影響評估階段</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="carousel-card">
+                        <!-- <img src="./images/swiper/uswiper_6-1.png" alt="生態檢核&mdash;&nbsp;107年度彰化縣生態檢核"> -->
+                        <video src="./download/service6-1-1.mp4" poster="./images/6_1/poster-image.jpg" preload="auto" muted loop autoplay></video>
+                        <div class="slide-content">
+                            <a href="service_6-1.html" target="_self" title="連結網頁">
+                                <h2>生態檢核</h2>
+                                <p class="slide-description">&mdash;&nbsp;107年度彰化縣生態檢核</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="nav-btn prev-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <div class="pagination" id="pagination"></div>
+                    <button class="nav-btn next-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <a id="news">&nbsp;</a>
+        </section>
+
+        <section class="index-components">
+            <div id="indexNews">            
+                <div class="news-container">
+                    <!-- <video src="https://www.simenvi.com.tw/images/video/sky01.mp4" preload="auto" muted autoplay></video> -->
+                    <div class="tab">
+                        <button class="tablinks" onclick="openTab(event, 'NewsRelease')" id="defaultOpen">環境部新聞</button>
+                        <button class="tablinks" onclick="openTab(event, 'Clarification')">EPA News</button>
+                    </div>
+                    <div id="NewsRelease" class="tabcontent">
+                        <ul id="newsReleaseList">
+                            <li class="loading">
+                                <div class="loading-spinner"></div>
+                                正在載入新聞發布內容...
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="Clarification" class="tabcontent">
+                        <ul id="clarificationList">
+                            <li class="loading">
+                                <div class="loading-spinner"></div>
+                                Loading EPA News content...
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="indexAir">
+                <div class="airunit">PM2.5 全月模擬 （單位 ug/m^3）</div>
+                <a href="https://www.simenvi.com.tw/images/date_img/myimage.gif" target="_blank">
+                    <div class="indexAirPic">
+                        <img src="https://www.simenvi.com.tw/images/date_img/myimage.gif" 
+                             width="350" height="437" 
+                             class="lazyload forecast"
+                             loading="lazy" 
+                             decoding="async" 
+                             fetchpriority="low"
+                             alt="PM2.5 全月模擬預報圖"/>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="simenvinews" class="news-section">
+            <div class="container">
+                <h3>景丰新訊</h3>
+                <div class="section-title">
+                    <span><a href="#news">更多<i class="fas fa-chevron-right"></i></a></span>
+                </div>   
+                <div class="accordion-container" id="newsAccordion">
+                    <div class="card default-active" style="background-image: url('https://enews.moenv.gov.tw/DisplayFile.aspx?FileID=594E0649F6ADA425');">
+                        <div class="card-content">
+                            <h4>景丰獲環境部表揚特優環評機構</h4>
+                            <p>深化評鑑制度推進環評品質 環境部表揚6家特優技術顧問機構。</p>
+                            <a href="https://enews.moenv.gov.tw/page/3b3c62c78849f32f/f3d9eda2-7d8a-4fc9-83fc-5843078850fa" class="read-more" target="_blank">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="card default-active" style="background-image: url('./images/award.jpg');">
+                        <div class="card-content">
+                            <h4>賀!本公司14人通過iPAS淨零碳規劃管理師能力鑑定</h4>
+                            <p>充裕產業創新及產業升級轉型所需關鍵人才，擴大建置淨零碳規劃管理專業人才。</p>
+                            <a href="https://www.ipas.org.tw/NZ" class="read-more" target="_blank">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="card" style="background-image: url('./images/award03_2024_08_30T08_27_53_356Z.png');">
+                        <div class="card-content">
+                            <h4>榮譽認證：第四屆航港大數據創意應用大賽第三名</h4>
+                            <p>協同環境部大氣環境司報名參加第四屆航港大數據創意應用大賽，榮獲社會組第三名成績。</p>
+                            <a href="award.html#AWARD03" class="read-more">閱讀全文</a>
+                        </div>
+                    </div>
+                    <div class="card" style="background-image: url('./images/swiper/uswiper.png');">
+                        <div class="card-content">
+                            <h4>111年至112年環評顧問機構評鑑結果</h4>
+                            <p>景丰科技股份有限公司榮獲環評顧問機構評鑑結果：準A級。感謝同仁辛勞與業主支持。</p>
+                            <a href="https://www.simenvi.com.tw/download/20240427-111年至112年環評顧問機構評鑑結果.pdf" class="read-more" target="_blank">閱讀全文</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><span class="lnr lnr-map-marker"></span> <span class="label">地址：</span>10663 台北市大安區復興南路二段286號4樓</p>
+                <p><span class="lnr lnr-phone-handset"></span> <span class="label">電話：</span>(02)2377-8011  │ <span class="lnr lnr-printer"></span> <span class="label">傳真：</span> (02)2739-3446</p>
+            </div>
+            <div class="footer-links">
+                <h4 style="font-size: 1.1rem;">相關連結</h4>
+                <ul>
+                    <li><a href="download_simenvi.html"><span class="lnr lnr-file-add"></span> 公司介紹</a></li>
+                    <li><a href="download_paper.html"><span class="lnr lnr-graduation-hat"></span> 研究發表</a></li>
+                    <li><a href="links.html"><span class="lnr lnr-users"></span> 人才招募</a></li>
+                    <li><a href="contact.html"><span class="lnr lnr-envelope"></span> 聯絡我們</a></li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>© 2012 景丰科技股份有限公司 ENVIRONMENTAL SIMULATION CO. LTD. </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Go To Top Button -->
+    <a tabindex="2" href="javascript:;" id="goToTop" class="go-to-top" title="回到最頂層" role="button"><img src="./images/icons8-up5.svg" loading="lazy" alt="TOP" title="回到最頂層"></a>
+    
+    <script defer type="text/javascript" src="./jsq/news.js"></script>
+    <script defer type="text/javascript" src="./jsq/submenu.js"></script>
+    <script defer type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script> 
+	<!-- <script type="text/javascript" src="./jsq/bootstrap.min.js"></script> -->
+	<script defer type="text/javascript" src="./jsq/typed.js"></script>
+	<script defer type="text/javascript" src="./jsq/wow.min.js"></script>
+	<script defer type="text/javascript" src="./jsq/custom.js"></script>
+    <script defer type="text/javascript" src="./jsq/at_cage.js"></script>
+    <script defer type="text/javascript" src="./jsq/gototop.js"></script>
+    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+    <!-- <script type="text/javascript" src="./jsq/swiper.js"></script> -->
+    <script defer type="text/javascript" src="./jsq/carousel-3d.js"></script>
+    <script defer type="text/javascript" src="./jsq/ismobileimg.js"></script>
+    <script defer type="text/javascript" src="./jsq/jquery.singlePageNav.min.js"></script>
+    <!-- <script type="text/javascript" src="./jsq/font-size-control.js"></script> -->
+    <script defer type="text/javascript" src="./jsq/blobs-anim.js"></script>
+    <script defer type="text/javascript" src="./jsq/travel-slider.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.nav').singlePageNav();
+        }); 
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionContainer = document.getElementById('newsAccordion');
+            if (!accordionContainer) return;
+            const cards = accordionContainer.querySelectorAll('.card');
+            const STORAGE_KEY = 'activeNewsAccordionIndex';
+            
+            // Load state
+            const savedIndex = parseInt(localStorage.getItem(STORAGE_KEY));
+            
+            // If we have a valid saved index, update classes
+            if (!isNaN(savedIndex) && savedIndex >= 0 && savedIndex < cards.length) {
+                // Remove default-active from all first (in case it was set in HTML)
+                cards.forEach(c => c.classList.remove('default-active'));
+                // Add to saved index
+                cards[savedIndex].classList.add('default-active');
+            }
+            
+            // Add click listeners
+            cards.forEach((card, index) => {
+                card.addEventListener('click', function() {
+                    // Remove class from all
+                    cards.forEach(c => c.classList.remove('default-active'));
+                    // Add to clicked
+                    this.classList.add('default-active');
+                    // Save
+                    localStorage.setItem(STORAGE_KEY, index);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
