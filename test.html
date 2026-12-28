@@ -1,0 +1,339 @@
+<%-- 
+    Document   : polm531 
+    Created on : 2024/04/18, 上午 09:56:36
+    Author     : Vincent Hua  
+--%>
+<%@page import="isstools.Isstools"%>
+<%@ page language="java" pageEncoding="UTF-8" contentType="text/html;charset=UTF-8" %>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <noscript><b style="text-align:center; padding:1em 0; display:block; background:#e00; color:#fff;">您的瀏覽器不支援JavaScript功能，請開啟瀏覽器JavaScript狀態，或更換瀏覽器</b></noscript>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Security-Policy" />  
+  <title>空白表單批次上傳(polm531)</title>
+  <link rel="stylesheet" type="text/css" media="screen" href="css/jquery-ui-1.9.2.custom.css" /> <!-- must first line 否則mesage.bar 會有問題-->
+  <link rel="stylesheet" type="text/css" media="screen" href="css/ui.jqgrid.css" />
+  <link rel="stylesheet" type="text/css" media="screen" href="css/toolsv1.css">
+  <style type="text/css">
+    html, body { }
+    table{width:100%; height: 100%;}/* 如無 w:100%,H:100% 就無法resize*/
+    input,select{vertical-align:middle;border: 1px solid #060;border-radius:3px;height: 70%;}
+   .div_btn{font-family:PMingLiU;font-size:12px;display: flex; align-items: center;}
+   .datafield{resize:both;border: 1px solid #060;border-radius:10px;width: 95%; height:70vh;background-color: whitesmoke;font-family:"微軟正黑體";font-size:14px;margin-top:3px;overflow-x:auto;overflow-y:hidden;}
+   .col1width{width:15%;text-align: right;}
+   .col2width{width:45%;}
+   .col3width{width:15%;text-align: right;}
+   .col4width{width:25%;}
+   .keyinput{background-color:#EFFFD7 ;}
+   #dostatus { display:none;margin-left: 550px;margin-top: -140px; z-index:9999;position: relative;} 
+   .showstatus { margin-left:-60px;margin-top:40px;color:blue;font-weight: bold;} 
+ </style>
+       
+  
+  <script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
+  <script type="text/javascript" src="js/jquery-ui-1.9.2.custom.js"></script>
+  <script type="text/javascript" src="js/jquery.toolsv1.js"></script>
+</head>
+<body>
+<script>
+function initfunction(){
+   // 
+    <%
+      String privilege;
+      String UserID     = (String) request.getSession().getAttribute("SessionUserID"); 
+       
+      String superuser  = (String) request.getSession().getAttribute("Sessionusersuper");//超級使用者
+      String county     = (String) request.getSession().getAttribute("Sessioncounty");//縣市
+      Isstools isstools = new Isstools();
+      try { 
+             privilege = isstools.Readprivilege("polm531",UserID,superuser);//must same program  
+          }
+      catch (Exception e){ System.out.println(e.toString()+"privilege polm531 upload");
+                           out.print("Err privilege polm531 upload error:"+ e.toString());
+                           return;} 
+    %>
+    privilege   = "<%=privilege%>";
+    if (privilege === "NNNNNNNNNNN" || privilege === "NNNNNNNNNN0") {$("#tabs").css('display','none');} 
+    UserID      = "<%=UserID%>";
+    county      = "<%=county%>";
+    $('#UserID').val(UserID);
+    //
+    $.Setprivilege(privilege,"YNNYNNYNNNII");//Add-1,mod-2,del-3,inq-4,excel-5,pdf-6,give-7,save-8,inquery arrows-9,print-10,unconfirm-11,no ation-12   
+    loginuserid    = '<%= session.getAttribute("SessionUserID") %>';
+    if(loginuserid == '' || loginuserid == 'null' || loginuserid == null || loginuserid.length == undefined) { alert("請登錄帳號");  return; }
+    // 
+    outputdate   = $.Getoutputdate();//get printdate
+    $("#tl003").append($("<option></option>").attr("value", "01").text("臺北市"));
+    $("#tl003").append($("<option></option>").attr("value", "02").text("高雄市"));//42
+    $("#tl003").append($("<option></option>").attr("value", "11").text("基隆市"));
+    $("#tl003").append($("<option></option>").attr("value", "12").text("新竹市"));
+    $("#tl003").append($("<option></option>").attr("value", "17").text("臺中市"));//36
+    $("#tl003").append($("<option></option>").attr("value", "21").text("臺南市"));//41
+    $("#tl003").append($("<option></option>").attr("value", "22").text("嘉義市"));
+    $("#tl003").append($("<option></option>").attr("value", "31").text("新北市"));
+    $("#tl003").append($("<option></option>").attr("value", "32").text("桃園市"));
+    $("#tl003").append($("<option></option>").attr("value", "33").text("新竹縣"));
+    $("#tl003").append($("<option></option>").attr("value", "34").text("宜蘭縣"));
+    $("#tl003").append($("<option></option>").attr("value", "35").text("苗栗縣"));
+   //$("#tl003").append($("<option></option>").attr("value", "36").text("臺中市"));//17
+    $("#tl003").append($("<option></option>").attr("value", "37").text("彰化縣"));
+    $("#tl003").append($("<option></option>").attr("value", "38").text("南投縣"));
+    $("#tl003").append($("<option></option>").attr("value", "39").text("雲林縣"));
+    $("#tl003").append($("<option></option>").attr("value", "40").text("嘉義縣"));
+    //$("#tl003").append($("<option></option>").attr("value", "41").text("臺南市"));//21
+    //$("#tl003").append($("<option></option>").attr("value", "42").text("高雄市"));//02
+    $("#tl003").append($("<option></option>").attr("value", "43").text("屏東縣"));
+    $("#tl003").append($("<option></option>").attr("value", "44").text("澎湖縣"));
+    $("#tl003").append($("<option></option>").attr("value", "45").text("花蓮縣"));
+    $("#tl003").append($("<option></option>").attr("value", "46").text("臺東縣"));
+    $("#tl003").append($("<option></option>").attr("value", "50").text("金門縣"));
+    $("#tl003").append($("<option></option>").attr("value", "51").text("連江縣"));
+    $("#tl003").append($("<option></option>").attr("value", "99").text("景丰"));
+    //
+    $("#tl003").attr('disabled', true); 
+    $("#tl003").val("99");
+    //
+    $("#tl999").append($("<option></option>").attr("value", "基礎能源使用量調查").text("基礎能源使用量調查"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "農廢燃燒調查").text("農廢燃燒調查 [非2024提報項目]"));
+    $("#tl999").append($("<option></option>").attr("value", "旱田農廢燃燒調查").text("旱田農廢燃燒調查"));
+    $("#tl999").append($("<option></option>").attr("value", "一般裸露地調查").text("一般裸露地調查"));
+    $("#tl999").append($("<option></option>").attr("value", "固定源指定活動強度調查").text("固定源指定活動強度調查"));
+    $("#tl999").append($("<option></option>").attr("value", "餐飲業調查").text("餐飲業調查"));
+    $("#tl999").append($("<option></option>").attr("value", "金紙清運量調查").text("金紙清運量調查"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "民俗信仰活動排放調查").text("民俗信仰活動排放調查 [非2024提報項目]"));
+    $("#tl999").append($("<option></option>").attr("value", "民俗信仰活動排放調查(一般家戶)").text("民俗信仰活動排放調查(一般家戶)"));
+    $("#tl999").append($("<option></option>").attr("value", "民俗信仰活動排放調查(寺廟、殯葬等)").text("民俗信仰活動排放調查(寺廟、殯葬等)"));
+    $("#tl999").append($("<option></option>").attr("value", "車行揚塵調查").text("車行揚塵調查"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "廢氣燃燒塔使用事件").text("廢氣燃燒塔使用事件 [非2024提報項目]"));
+    $("#tl999").append($("<option></option>").attr("value", "礦場操作日數調查").text("礦場操作日數調查"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "汽車保養烤漆爐調查").text("汽車保養烤漆爐調查 [非2024提報項目]"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "110年列管公私場所整廠排放量認列").text("110年列管公私場所整廠排放量認列 [非2024提報項目]"));
+    $("#tl999").append($("<option></option>").attr("value", "112年列管公私場所整廠排放量認列").text("112年列管公私場所整廠排放量認列"));
+    $("#tl999").append($("<option></option>").attr("value", "內水船隻基本資料與活動強度調查").text("內水船隻基本資料與活動強度調查"));
+    $("#tl999").append($("<option></option>").attr("value", "建築火災重建總坪數與損害總坪數調查").text("建築火災重建總坪數與損害總坪數調查"));
+    $("#tl999").append($("<option hidden></option>").attr("value", "乾洗業、印刷業、印刷電路板未列管名單確認與活動強度調查").text("乾洗業、印刷業、印刷電路板未列管名單確認與活動強度調查 [非2024提報項目]"));
+    $("#tl999").append($("<option></option>").attr("value", "乾洗業、印刷業、印刷電路板、塑膠製品製造業未列管名單確認與活動強度調查").text("乾洗業、印刷業、印刷電路板、塑膠製品製造業未列管名單確認與活動強度調查"));
+    $("#tl999").append($("<option></option>").attr("value", "112年列管公私場所名單確認").text("112年列管公私場所名單確認"));
+  }
+</script>
+<script>
+   var loginuserid;
+   // 
+   var tl001;//char(04),年度
+   var tl002;//char(01),年度(可能上下期)
+   var tl003;//char(02),縣市代碼
+   var tl004;//char(30),檔案種類()
+   var tl005;//char(50),檔案名稱
+   var tl006;//char(05),檔案Type
+   var tl007;//char(01),核准
+   var tl008;//char(01),處理
+   var tl009;//char(02),檔案類別代碼
+   var tl010;//char(02),檔案資料所屬縣市
+   var tl099;//char(30),remark
+   var insertdate;// char(30),
+   var insertID;// char(20),
+   var modifydate;// char(30),
+   var modifyID;// char(20)
+   //
+   var fun;
+   var INPUT_SELECTOR = "input[type='text'],input[type='password'],select";//取到所有的input text 并且放到一个数组中
+   var feedback;
+   var tabtable= [];
+   var tabval;
+   var outputdate;
+   var description;
+   var privilege;
+   var UserID;
+   //
+   var formData= new FormData();//上傳file object
+   var files;//由DataTransfer物件的files屬性取得檔案物件
+   var uploadfile;
+   var filecount = parseInt(0);
+   var filestr = "";
+</script>
+<script>
+  function dragHandler(event) { event.preventDefault();} //防止瀏覽器執行預設動作
+
+  function dropHandler(event) {//event 為 DragEvent 物件
+     event.preventDefault();
+    
+     files = event.dataTransfer.files;//由DataTransfer物件的files屬性取得檔案物件
+     for (var i = 0; i < files.length; i++) {
+          // if (filecount > 1 ){ alert("一次最多 1 個檔案"); return; }
+          //
+          filesize = files[i].size;
+          if (filesize > 10 * 1024 * 1024) { alert("上傳檔案不能超過 10MB"); return; }
+          //
+          // alert(files[i].name);
+          if(i < (files.length - 1)) {
+          	filestr = filestr + files[i].name + ",";
+          } else {
+        	filestr = filestr + files[i].name;
+          }
+          // document.getElementById('tl005').value = files[i].name;//文件名稱
+          //
+          tl006 = files[i].name.substring(files[i].name.lastIndexOf('.') + 1,files[i].name.length);  // get file type
+          tl006 = tl006.toLowerCase();//filetype
+          //if (tl006 !== "xlsx") {alert("檔案格式錯誤");return;}
+          // 
+          formData.append('ff[]', files[i]);//新增上傳檔案，上傳後名稱為 ff 的陣列}
+          if (filecount === 0 ) { uploadfile =  "\r\n" + files[i].name;}  
+          else { uploadfile =  "\r\n" + files[i].name + uploadfile ;}
+          filecount ++;
+          $("#uploadfile").val(uploadfile);// 上傳文件名稱filename     
+      }//for
+      document.getElementById('tl005').value = filestr;
+  } // fun 
+    
+  function includesRegex(str, search) { 
+	  const re01 = new RegExp("[.*+?^${}()|[\]\\]", "g");
+	  const re02 = new RegExp("[等", "g");
+	  const regex = new RegExp(search.replace(re01, '\\$&').replace(re02, '.*')); 
+	  return regex.test(str); 
+  } 
+</script>
+<script>  
+$(document).ready(function() {
+  //
+  $.ajaxSetup({ cache: false });
+  // You may replace `v` with whatever key you want
+  $(document).on('keydown', function ( e ) {
+     if (( e.ctrlKey && e.altKey) && ( String.fromCharCode(e.which).toLowerCase() === 'v') ) {
+        alert("空白表單批次上傳(polm531 V1.0)");
+        }
+  });
+  //
+  $("#giv_button").click(function() {
+	  if(loginuserid == '' || loginuserid == 'null' || loginuserid == null || loginuserid.length == undefined) { alert("請登錄帳號");  return; }
+      if (document.getElementById("giv_button").style.opacity === "0.35"){return;}
+      clearinput();
+   });
+  //
+  $("#add_button").click(function() {
+	 if(loginuserid == '' || loginuserid == 'null' || loginuserid == null || loginuserid.length == undefined) { alert("請登錄帳號");  return; }
+     if (document.getElementById("add_button").style.opacity === "0.35"){return;}
+     if( filecount === 0){alert("請選擇上傳檔案");return false;} 
+     // 
+     var a = confirm("共"+ filecount +" 檔案要上傳?  要上傳請按 確定  不送請按 取消");
+     if(a !== true) { return; }
+     tl001   = $('#tl001').val();
+     tl002   = $('#tl002').val();
+     tl005   = $('#tl005').val().trim();//檔案名稱
+     tl010   = "";//檔案資料所屬縣市
+     tl999   = $('#tl999').val(); // + ".xlsx";//檔案名稱
+     /*
+     if (tl999 === tl005 || tl999 === "112年列管公私場所名單確認.xlsx" || tl999 === "110年列管公私場所整廠排放量認列.xlsx"  || tl999 === "112年列管公私場所整廠排放量認列.xlsx" || tl999 === "乾洗業、印刷業、印刷電路板未列管名單確認與活動強度調查.xlsx" || tl999 === "乾洗業、印刷業、印刷電路板、塑膠製品製造業未列管名單確認與活動強度調查.xlsx" || tl999 === "車行揚塵調查.xlsx" ){}
+     else { alert("檔案名稱格式錯誤！\n請更改為正確名稱:"+tl999+"\n"+tl005+ " \n謝謝！");return;}
+     //
+     if (tl006 === "xlsx"){}
+     else {alert("檔案格式不正確(xlsx)");return;}
+     */
+     let tl999List = [];
+     let tloo5List = tl005.split(",");
+	 // for(let i = 0; i < tloo5List.length; i++) { tl999List.push(tloo5List[i].trim()); }     
+	 for(let i = 0; i < tloo5List.length; i++) {
+		 // if(tl001 === "2025" && tloo5List[i].includes("民俗信仰活動排放調查(寺廟、殯葬等)")) {
+		 	tl999List.push(tl999.trim()); 
+		 // }  
+		 // else {
+			// tl999List.push(tl999.trim()); 
+		 // }
+	 }
+	 
+     console.log("tl999List:", tl999List);
+     var fs = filestr.split(',');
+     console.log("fs:", fs);
+     if(tl001 === "2025" && $('#tl999').val() === "民俗信仰活動排放調查(寺廟、殯葬等)") { 
+    	 if(! includesRegex(fs[0], "114年")) { 
+    		 alert("檔案名稱格式錯誤！\n請更改為正確名稱:" + fs[0] + " \n謝謝！"); 
+    		 return;
+    	 }
+     }
+     for (var j = 0; j < fs.length; j++) {
+	     //if (tl999List.includes(fs[j]) || tl999 === "112年列管公私場所名單確認" || tl999 === "112年列管公私場所整廠排放量認列" || tl999 === "112年列管公私場所整廠排放量認列" || tl999 === "乾洗業、印刷業、印刷電路板未列管名單確認與活動強度調查" || tl999 === "乾洗業、印刷業、印刷電路板、塑膠製品製造業未列管名單確認與活動強度調查"){}
+	     if (includesRegex(fs,tl999List[j]) || tl999 === "112年列管公私場所名單確認" || tl999 === "112年列管公私場所整廠排放量認列" || tl999 === "112年列管公私場所整廠排放量認列" || tl999 === "乾洗業、印刷業、印刷電路板未列管名單確認與活動強度調查" || tl999 === "乾洗業、印刷業、印刷電路板、塑膠製品製造業未列管名單確認與活動強度調查"){}
+	     else { alert(fs[j] + "\n檔案名稱格式錯誤！\n請更改為正確名稱!謝謝！"); return;}
+     }
+     //
+     document.getElementById("dostatus").style.display = "block";
+     //
+     setTimeout(function() {
+            Surl= "polm531?tl001=" + tl001 + "&tl002=" + tl002 + "&tl005=" + tl005 + "&tl006=" + tl006 + "&tl010=" + tl010;
+            $.ajax({ url: Surl, type: 'POST', data:  formData, mimeType:"multipart/form-data", contentType: false, cache: false, processData:false, 
+            success: function(Jdata, textStatus, jqXHR)
+	               {  document.getElementById("dostatus").style.display  = "none";
+                          feedback = $.trim(Jdata);
+                          if ( feedback.substring(0,3) === "Err" ) 
+                               { alert(feedback); return; }
+                          else
+                               {                                 
+                                 alert(feedback);
+                                 clearinput();
+                               }
+                      },
+	     error: function(jqXHR, textStatus, errorThrown) 
+	                { document.getElementById("dostatus").style.display  = "none";
+                          alert('HTTP status code: ' + jqXHR.status + '\n' +'textStatus: ' + textStatus + '\n' + 'errorThrown: ' + errorThrown);
+                          alert('HTTP message body (jqXHR.responseText): ' + '\n' + jqXHR.responseText);
+	                } 	        
+	    });
+         }, 9500);                   
+  }); 
+  
+  function clearinput()
+    {
+      formData   = new FormData();
+      filecount  = parseInt(0);
+      uploadfile = "";
+      tl005      = "";
+      filestr = "";
+      $("#uploadfile").val(uploadfile);// 上傳filename
+      $("#tl005").val(tl005);
+   }
+  //
+  initfunction();
+});//Docu
+  
+</script>
+<div class ="div_btn"> 
+    <a href="#" id="add_button" tabindex="-1"  class="btn_upload">上傳</a>
+    <a href="#" id="giv_button" tabindex="-1"  class="btn_clear">清除</a> 
+</div>
+<div id='tabs' class= "datafield" >
+    <table>   
+     <tr>    
+         <td class="col1width">年度</td>
+	 <td class="col2width"><input id="tl001" tabindex="1" type="number" min="2016" max="2099" step="1" value="2025" style="width:30%;" class="keyinput" />
+         <td class="col3width"></td>
+         <td class="col4width"><input id="tl002" tabindex="-1" type="text" Maxlength = "01" value = "1" readonly = "readonly" style="width:10%;display:none;" class="keyinput" /></td>
+     </tr>
+     <tr>
+         <td class="col1width">UserID</td>
+	 <td class="col2width"><input id="UserID" tabindex="2" type="text" Maxlength = "20" readonly = "readonly" style="width:50%;" class="keyinput" ></td> 
+         <td class="col3width">縣市代碼</td>
+         <td class="col4width"><select id="tl003" tabindex="3" class="selrecord" style="width:50%;"></select></td>   
+     </tr>
+     <tr>
+         <td class="col1width">檔案名稱</td>
+	 <td class="col2width"><select id="tl999" tabindex="4" class="selrecord" style="width:90%;"></select></td> 
+         <td class="col3width"></td>
+	 <td class="col4width"></td>   
+     </tr>
+     <tr>
+        <td class="col1width"></td>
+	<td colspan="3"><textarea placeholder="1.可拖曳多個 Excel 或 ods 檔案到此處 &#10;2.上傳檔案不能超過 10MB" cols="40" rows="6"  ondragover="dragHandler(event)"  ondrop="dropHandler(event)" id="uploadfile" style="width:90%;"></textarea></td>  
+     </tr>
+     <tr>
+         <td class="col1width">文件名稱</td>
+	 <td colspan="3"><input class="keyinput" id="tl005" tabindex = "7" type="text"  readonly = "readonly" Maxlength = "50" style="width:70%;"/></td>   
+     </tr>
+     <tr style="height:15px;"></tr>
+    </table> 
+</div>
+<div id = "dostatus">
+    <div class="toolprocessing spin"></div>
+    <div class="showstatus"><span>執行中請稍後.........</span></div>
+</div>
+</body>
+</html>
